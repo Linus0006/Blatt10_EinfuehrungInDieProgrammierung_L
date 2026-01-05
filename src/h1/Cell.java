@@ -38,7 +38,7 @@ public class Cell {
         return indexCol;
     }
 
-    public boolean getAlive (){
+    public boolean isAlive (){
         return alive;
     }
 
@@ -74,7 +74,7 @@ public class Cell {
                     continue;
                 } else if (i>= 0 && i < gridArray.length && j >= 0 && j< gridArray[0].length) {
 
-                    if (gridArray[i][j].getAlive()){
+                    if (gridArray[i][j].isAlive()){
                         zaehler ++;
 
                     }
@@ -86,18 +86,13 @@ public class Cell {
         decideNextStatus();
     }
     private void decideNextStatus(){
-        if (alive && (numLivingNeighbors == 2 || numLivingNeighbors == 3)){
-            isAliveNextGen = true;
+        if (alive){
+            isAliveNextGen = numLivingNeighbors == 2 || numLivingNeighbors == 3;
         }
-        else {
-            isAliveNextGen = false;
+        if(!alive){
+            isAliveNextGen = numLivingNeighbors == 3;
         }
-        if(!alive && numLivingNeighbors == 3){
-            isAliveNextGen = true;
-        }
-        else {
-            isAliveNextGen = false;
-        }
+
 
     }
 

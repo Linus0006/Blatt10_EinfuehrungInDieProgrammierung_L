@@ -14,7 +14,7 @@ public class Grid {
     public Grid(Cell[] cells, int gridRows, int gridCols){
         gridArray = new Cell[gridRows][gridCols];
         for (int i = 0; i < gridRows;i++){
-            for (int j = 0; i< gridCols;j++){
+            for (int j = 0; j< gridCols;j++){
                 gridArray[i][j] = new Cell(i,j,false);
             }
 
@@ -37,12 +37,12 @@ public class Grid {
 
     public void computeNextGen(){
         for (int i = 0; i< gridArray.length;i++){
-            for (int j = 0 ; j < gridArray[0].length;i++){
+            for (int j = 0 ; j < gridArray[0].length;j++){
                 gridArray[i][j].countLivingNeighbors(gridArray);
             }
         }
         for (int i = 0; i< gridArray.length;i++){
-            for (int j = 0 ; j < gridArray[0].length;i++){
+            for (int j = 0 ; j < gridArray[0].length;j++){
                 gridArray[i][j].setAlive(gridArray[i][j].getIsAliveNextGen());
             }
         }
